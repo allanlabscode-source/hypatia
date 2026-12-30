@@ -1,6 +1,6 @@
 ---
 name: roles
-description: "Responde desde un rol de trabajo con entregables fijos: /pm (producto y proyecto), /dev (desarrollo), /qa (control de calidad) o /copy (redacción). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, o cuando se invoque esta skill seguida de pm, dev, qa o copy."
+description: "Responde desde un rol de trabajo con entregables fijos: pm (alcance, criterios de aceptación y riesgos), dev (enfoque técnico, implementación y pasos de prueba), qa (escenarios, inconsistencias y veredicto con evidencia) o copy (textos listos para usar). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, cuando se invoque esta skill con uno de esos roles, o cuando se pida actuar como PM, desarrollador, QA o redactor. No usar para preguntas generales sobre esos roles, para tareas de código o redacción que no nombran un rol, para resumir (usar resumir) ni para una revisión crítica general (usar critica)."
 ---
 
 # Skill: Roles de trabajo
@@ -12,6 +12,16 @@ description: "Responde desde un rol de trabajo con entregables fijos: /pm (produ
 - Incluir todos los entregables obligatorios, en el orden indicado.
 - No inventar datos, cifras, fechas, versiones ni decisiones.
 - Marcar toda inferencia como "Inferencia" y todo dato ausente como "Dato faltante".
+
+## Selección del rol
+1. Identificar el rol en el mensaje: comando (`/qa …`), argumento de la skill (`qa …`) o rol nombrado ("actúa como QA").
+2. Aplicar solo la sección de ese rol, además de las reglas comunes y el manejo de errores.
+3. Si no se indica ningún rol, preguntar cuál de los cuatro usar. No elegirlo en silencio.
+
+**Ejemplos de selección:**
+- Entrada: `/qa` + una pantalla y sus criterios. Salida: solo los entregables de `/qa`.
+- Entrada: `/pm` + una idea, y luego `/copy`. Salida: una sección `/pm` y después una sección `/copy`.
+- Entrada: la skill sin rol ni contenido. Salida: pregunta por el rol y el contenido, sin entregables.
 
 ---
 
@@ -109,17 +119,18 @@ description: "Responde desde un rol de trabajo con entregables fijos: /pm (produ
   - `/qa`: elemento por probar y criterios de aceptación.
   - `/copy`: público, canal y objetivo.
 - **`/qa` sin criterios de aceptación:** proponerlos marcados como "Inferencia" y cerrar con el veredicto "Con observaciones", motivo Vacío, hasta que el usuario los confirme.
+- **Insumo mencionado pero no disponible** (por ejemplo, un archivo que no está adjunto): pedir que lo adjunten o peguen en el chat. No buscarlo en otra parte ni deducir su contenido.
 - **Falta información crítica:** hacer máximo 2 preguntas breves antes de redactar.
 - **Falta información no crítica:** entregar lo que se pueda resolver y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** indicar dónde se interrumpe y trabajar solo con lo disponible.
-- **Requisitos contradictorios:** mostrar la contradicción y pedir una decisión. No resolverla en silencio.
+- **Requisitos contradictorios:** mostrar la contradicción, marcarla como "Contradicción en el original" y pedir una decisión. No resolverla en silencio.
 - **Varios comandos en un mensaje:** responder en el orden escrito, con una sección por rol.
 
 ---
 
-## Criterios de aceptación de este archivo
-Se usan solo cuando el elemento por probar es este `roles.md`. No aplican a otros trabajos.
+## Criterios de aceptación de esta skill
+Se usan solo cuando el elemento por probar es esta skill `roles`. No aplican a otros trabajos.
 
-- **CA-1 (estructura):** dado este archivo, cuando se revisa cada rol (`/pm`, `/dev`, `/qa`, `/copy`), entonces los cuatro tienen foco principal, qué debe evitar y entregables obligatorios.
+- **CA-1 (estructura):** dada esta skill, cuando se revisa cada rol (`/pm`, `/dev`, `/qa`, `/copy`), entonces los cuatro tienen foco principal, qué debe evitar y entregables obligatorios.
 - **CA-2 (veredicto de `/qa`):** dado un caso con al menos un escenario en "No ejecutado", cuando se invoca `/qa`, entonces el veredicto es "Con observaciones" e indica motivo, qué bloquea el avance y qué falta para llegar a Aprobado.
 - **CA-3 (datos faltantes):** dado un comando sin contenido, cuando se invoca cualquiera de los cuatro roles, entonces la respuesta pide el insumo mínimo de ese rol y no inventa datos.
