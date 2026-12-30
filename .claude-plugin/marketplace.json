@@ -1,6 +1,7 @@
 {
   "name": "claude-cowork-skills",
   "owner": { "name": "Bryan" },
+  "description": "Skills de trabajo en español: roles, resumir y critica.",
   "plugins": [
     {
       "name": "cowork",

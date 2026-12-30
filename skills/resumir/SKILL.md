@@ -1,6 +1,6 @@
 ---
 name: resumir
-description: "Transforma ideas en bruto, textos largos o PDFs en un resumen corto y escaneable que conserva todos los datos duros. Usar cuando el mensaje empiece con /resumir o el usuario pida resumir un texto o archivo."
+description: "Transforma ideas en bruto, notas, textos largos o PDFs en un resumen corto y escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Usar cuando el mensaje empiece con /resumir, o cuando se pida resumir, sintetizar, acortar, pasar en limpio o dejar escaneable un texto, unas notas o un archivo. No usar para traducir, corregir ortografía, responder una pregunta puntual sobre un texto, evaluar su calidad (usar critica) ni redactar contenido nuevo (usar roles con copy)."
 ---
 
 # Skill: Resumen escaneable
@@ -46,3 +46,30 @@ Respetar este orden.
 - **Datos contradictorios:** conservar ambas versiones, marcarlas como "Contradicción en el original" y pedir una decisión. No resolverla en silencio.
 - **Acción sin responsable o plazo:** escribir "Dato faltante". No asignarlo por inferencia.
 - **Texto ya breve:** mantener el formato, sin alargarlo para rellenar secciones.
+
+---
+
+## Ejemplo (datos ficticios)
+Muestra el formato y el nivel de detalle. No copiar sus datos en una respuesta.
+
+**Entrada:** "Reunión del 3 de marzo: Ana dijo que el portal podría salir el 15 de abril si legal aprueba los textos. Hay $4.200.000 de presupuesto. Pedro manda los textos el viernes. Alguien tiene que avisar a soporte."
+
+**Salida:**
+
+**La idea en 1 frase:** el portal podría salir el 15 de abril si legal aprueba los textos.
+
+**Puntos clave**
+- La salida depende de la aprobación de legal.
+- Pedro envía los textos el viernes.
+- Falta avisar a soporte.
+
+**Datos duros preservados**
+- **Cifras:** $4.200.000 de presupuesto.
+- **Fechas y plazos:** 3 de marzo, reunión; 15 de abril, posible salida; viernes, envío de textos.
+- **Nombres:** Ana, informó la posible salida; Pedro, envía los textos.
+- **Condiciones:** legal debe aprobar los textos.
+- **Compromisos:** Pedro envía los textos el viernes.
+
+**Próximo paso / Acción requerida**
+- Enviar los textos. Responsable: Pedro. Plazo: viernes.
+- Avisar a soporte. Responsable: Dato faltante. Plazo: Dato faltante.

@@ -1,6 +1,6 @@
 ---
 name: critica
-description: "Revisión crítica constructiva: detecta puntos ciegos, riesgos y mejoras, cada uno con su solución. Usar cuando el mensaje empiece con /critica o el usuario pida criticar o revisar un texto, plan o propuesta."
+description: "Hace una revisión crítica constructiva de un texto, plan, propuesta o diseño: puntos débiles priorizados (Alto, Medio, Bajo), supuestos que podrían fallar y una solución concreta para cada problema. Usar cuando el mensaje empiece con /critica, o cuando se pida criticar, cuestionar o buscar riesgos, puntos ciegos o mejoras antes de ejecutar o publicar algo. No usar para probar contra criterios de aceptación ni emitir un veredicto (usar roles con qa), para resumir (usar resumir), para corregir solo la ortografía ni para explicar qué es el pensamiento crítico."
 ---
 
 # Skill: Revisión crítica
@@ -54,5 +54,20 @@ Incluir las cuatro secciones, en este orden.
 - **Falta información no crítica:** entregar el análisis posible y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** indicar dónde se interrumpe, revisar solo lo disponible y señalar qué no se pudo evaluar.
 - **Archivo ilegible:** decirlo y pedir el contenido en texto o en otro formato. No deducir su contenido.
-- **Datos contradictorios:** mostrar ambas versiones y pedir una decisión. No resolverla en silencio.
+- **Datos contradictorios:** mostrar ambas versiones, marcarlas como "Contradicción en el original" y pedir una decisión. No resolverla en silencio.
 - **Solución que depende de un dato ausente:** indicar el "Dato faltante" y la acción concreta para obtenerlo. Eso cuenta como solución.
+
+---
+
+## Ejemplo de una fila (datos ficticios)
+Muestra el nivel de detalle esperado. No copiar sus datos en una respuesta.
+
+**Entrada:** "Migraremos la base de datos el viernes a las 18:00. Si algo falla, lo vemos el lunes."
+
+**Salida (una fila de la sección 2):**
+
+| Prioridad | Problema y ubicación | Consecuencia | Solución concreta |
+|---|---|---|---|
+| Alto | No hay plan de reversa: "Si algo falla, lo vemos el lunes" | Una falla dejaría el servicio afectado hasta el lunes | Hacer y probar un respaldo antes de migrar, y definir quién revierte y con qué señal |
+
+**No sirve:** "El plan es riesgoso, conviene revisarlo mejor". No cita la parte afectada ni entrega una solución.

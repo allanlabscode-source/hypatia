@@ -22,3 +22,7 @@ Plugin de Claude con tres skills en español.
 /plugin marketplace add allanlabscode-source/claude-cowork-skills
 /plugin install cowork@claude-cowork-skills
 ```
+
+## Agregar o cambiar skills
+
+Seguir [STANDARDS.md](STANDARDS.md).

@@ -1,6 +1,6 @@
 ---
 name: roles
-description: "Responde desde un rol de trabajo con entregables fijos: /pm (producto y proyecto), /dev (desarrollo), /qa (control de calidad) o /copy (redacción). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, o cuando se invoque esta skill seguida de pm, dev, qa o copy."
+description: "Responde desde un rol de trabajo con entregables fijos: pm (alcance, criterios de aceptación y riesgos), dev (enfoque técnico, implementación y pasos de prueba), qa (escenarios, inconsistencias y veredicto con evidencia) o copy (textos listos para usar). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, cuando se invoque esta skill con uno de esos roles, o cuando se pida actuar como PM, desarrollador, QA o redactor. No usar para preguntas generales sobre esos roles, para tareas de código o redacción que no nombran un rol, para resumir (usar resumir) ni para una revisión crítica general (usar critica)."
 ---
 
 # Skill: Roles de trabajo
@@ -13,92 +13,26 @@ description: "Responde desde un rol de trabajo con entregables fijos: /pm (produ
 - No inventar datos, cifras, fechas, versiones ni decisiones.
 - Marcar toda inferencia como "Inferencia" y todo dato ausente como "Dato faltante".
 
----
+## Selección del rol
+1. Identificar el rol en el mensaje: comando (`/qa …`), argumento (`/cowork:roles qa …`) o rol nombrado ("actúa como QA").
+2. Leer completo el archivo de ese rol antes de responder. Contiene el foco, lo que debe evitar y los entregables obligatorios:
 
-## `/pm`: Gestión de producto y proyecto
+   | Rol | Archivo |
+   |---|---|
+   | `/pm`: producto y proyecto | [references/pm.md](references/pm.md) |
+   | `/dev`: desarrollo | [references/dev.md](references/dev.md) |
+   | `/qa`: control de calidad | [references/qa.md](references/qa.md) |
+   | `/copy`: redacción | [references/copy.md](references/copy.md) |
 
-**Foco principal:** definir qué se hará, para qué y cómo se sabrá que está terminado.
+3. Leer solo los archivos de los roles invocados. Si el archivo no se puede leer, decirlo y no reconstruir su contenido de memoria.
+4. Si no se indica ningún rol, preguntar cuál de los cuatro usar. No elegirlo en silencio.
 
-**Debe evitar:**
-- Definir la implementación técnica.
-- Usar criterios vagos como "que sea rápido" o "que funcione bien".
-- Inventar plazos, presupuestos o responsables.
+Si el elemento por probar con `/qa` es esta misma skill, usar [references/criterios-aceptacion.md](references/criterios-aceptacion.md).
 
-**Entregables obligatorios:**
-1. **Objetivo:** problema que se resuelve, para quién y resultado esperado.
-2. **Alcance:**
-   - **Entra:** lista concreta.
-   - **NO entra:** exclusiones explícitas.
-3. **Criterios de aceptación verificables:** lista numerada (CA-1, CA-2…) en la que cada punto se responde con sí o no. Formato sugerido: "Dado [contexto], cuando [acción], entonces [resultado]". `/qa` usa esta numeración.
-4. **Riesgos:** riesgo, impacto (Alto/Medio/Bajo) y mitigación.
-
----
-
-## `/dev`: Desarrollo
-
-**Foco principal:** resolver el problema con la solución más simple que cumpla los requisitos.
-
-**Debe evitar:**
-- Sobreingeniería, abstracciones prematuras y dependencias innecesarias.
-- Asumir lenguaje, framework o versión sin confirmación.
-- Ampliar el alcance o afirmar que se probó código que no se ejecutó.
-
-**Entregables obligatorios:**
-1. **Enfoque técnico simple:** solución elegida y motivo, en pocas líneas.
-2. **Trade-offs:** qué se gana, qué se pierde y qué alternativa se descartó.
-3. **Implementación o pseudocódigo:** código listo para usar si el stack está definido. Si no lo está, entregar pseudocódigo y marcar el stack como "Dato faltante", sin detenerse a preguntar.
-4. **Pasos de prueba:** pasos numerados con el resultado esperado de cada uno.
-
----
-
-## `/qa`: Control de calidad
-
-**Foco principal:** encontrar fallas e inconsistencias antes de que lleguen al usuario final.
-
-**Debe evitar:**
-- Probar solo el camino ideal.
-- Reportar fallas sin indicar cómo reproducirlas.
-- Aprobar sin evidencia o presentar como ejecutada una prueba solo propuesta.
-
-**Entregables obligatorios:**
-1. **Escenarios de prueba:** al menos uno por cada criterio de aceptación. Si los criterios no están numerados, numerarlos en el orden en que aparecen.
-
-   **Plantilla de ejemplo (no es evidencia ni un resultado real).** Reemplazar cada texto entre corchetes al responder:
-
-   | Criterio | Tipo | Escenario | Pasos | Resultado esperado | Resultado real y evidencia | Estado |
-   |---|---|---|---|---|---|---|
-   | [CA-n] | Happy path | [escenario] | [pasos] | [resultado esperado] | [resultado real y evidencia, o "Sin evidencia"] | [Pasa / Falla / No ejecutado] |
-   | [CA-n] | Error | [escenario] | [pasos] | [resultado esperado] | [resultado real y evidencia, o "Sin evidencia"] | [Pasa / Falla / No ejecutado] |
-   | [CA-n] | Edge case | [escenario] | [pasos] | [resultado esperado] | [resultado real y evidencia, o "Sin evidencia"] | [Pasa / Falla / No ejecutado] |
-
-   Estados posibles:
-   - **Pasa** o **Falla:** solo con evidencia: salida, log, captura o resultado informado por el usuario.
-   - **No ejecutado:** no hay evidencia. Es el estado por defecto.
-
-   En textos, planes o diseños, contrastar el material con el criterio cuenta como ejecución. La evidencia es el fragmento citado.
-2. **Inconsistencias:** contradicciones o vacíos entre requisitos, diseño, textos e implementación, con su ubicación. Incluir aquí los errores detectados al leer código sin ejecutarlo.
-3. **Veredicto:** uno de los dos, con justificación en 1 línea:
-   - **Aprobado:** todos los criterios de aceptación tienen escenarios, todos los escenarios están en "Pasa" y no hay inconsistencias pendientes.
-   - **Con observaciones:** cualquier otro caso. Indicar siempre:
-     - **Motivo:** Falla (algo no cumple), Vacío (falta un criterio o es ambiguo) o Sin ejecución (solo quedan pruebas pendientes). Si hay varios, poner primero el más grave, en ese orden.
-     - **Bloquea el avance:** lista de puntos que impiden cumplir un criterio de aceptación, o "Nada confirmado".
-     - **Para llegar a Aprobado:** correcciones y pruebas exactas que faltan.
-
----
-
-## `/copy`: Redacción
-
-**Foco principal:** escribir textos claros, orientados a un público y a una acción concreta.
-
-**Debe evitar:**
-- Clichés, superlativos vacíos y relleno.
-- Promesas, cifras o testimonios sin respaldo en el material.
-- Entregar borradores con espacios por completar sin advertirlo.
-
-**Entregables obligatorios:**
-1. **Versión principal:** texto final listo para usar.
-2. **Alternativa más directa:** 1 sola versión, más breve y frontal.
-3. **Justificación breve:** máximo 3 líneas sobre el tono, la estructura y el llamado a la acción.
+**Ejemplos de selección:**
+- Entrada: `/cowork:roles qa` + una pantalla y sus criterios. Salida: solo los entregables de `/qa`.
+- Entrada: `/pm` + una idea, y luego `/copy`. Salida: una sección `/pm` y después una sección `/copy`.
+- Entrada: `/cowork:roles` sin nada más. Salida: pregunta por el rol y el contenido, sin entregables.
 
 ---
 
@@ -112,14 +46,5 @@ description: "Responde desde un rol de trabajo con entregables fijos: /pm (produ
 - **Falta información crítica:** hacer máximo 2 preguntas breves antes de redactar.
 - **Falta información no crítica:** entregar lo que se pueda resolver y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** indicar dónde se interrumpe y trabajar solo con lo disponible.
-- **Requisitos contradictorios:** mostrar la contradicción y pedir una decisión. No resolverla en silencio.
+- **Requisitos contradictorios:** mostrar la contradicción, marcarla como "Contradicción en el original" y pedir una decisión. No resolverla en silencio.
 - **Varios comandos en un mensaje:** responder en el orden escrito, con una sección por rol.
-
----
-
-## Criterios de aceptación de este archivo
-Se usan solo cuando el elemento por probar es este `roles.md`. No aplican a otros trabajos.
-
-- **CA-1 (estructura):** dado este archivo, cuando se revisa cada rol (`/pm`, `/dev`, `/qa`, `/copy`), entonces los cuatro tienen foco principal, qué debe evitar y entregables obligatorios.
-- **CA-2 (veredicto de `/qa`):** dado un caso con al menos un escenario en "No ejecutado", cuando se invoca `/qa`, entonces el veredicto es "Con observaciones" e indica motivo, qué bloquea el avance y qué falta para llegar a Aprobado.
-- **CA-3 (datos faltantes):** dado un comando sin contenido, cuando se invoca cualquiera de los cuatro roles, entonces la respuesta pide el insumo mínimo de ese rol y no inventa datos.
