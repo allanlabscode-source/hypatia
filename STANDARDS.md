@@ -10,13 +10,19 @@ Obligatorio para toda skill nueva o modificada. Cada regla indica su origen:
 skills/<nombre>/
 ├── SKILL.md        obligatorio
 ├── references/     opcional: detalle que se lee solo cuando hace falta
-└── assets/         opcional: plantillas o archivos que se usan en la salida
+└── examples/       opcional: ejemplos largos
 ```
 
 - `SKILL.md` tiene menos de 500 líneas. [Oficial]
-- Separar en `references/` cuando la skill tiene variantes que no se usan juntas (como los roles de `roles`) o material extenso que no siempre se necesita. Si la skill es corta y todo se usa siempre, dejarla en un solo archivo. [Oficial, adaptado]
+- `SKILL.md` funciona solo: copiado en unas instrucciones personalizadas, sin ningún otro archivo, conserva todas sus reglas, entregables y manejo de errores. [Interno]
+- Usar `references/` o `examples/` solo para material extenso y prescindible, siempre dentro de la carpeta de la skill y con ruta relativa. [Oficial, adaptado]
 - `SKILL.md` enlaza cada referencia e indica cuándo leerla. Una referencia no depende de otra: máximo un nivel. [Oficial]
 - Una referencia de más de 100 líneas empieza con un índice. [Oficial]
+
+**Portabilidad** [Interno]: la skill debe servir en cualquier chat.
+- No mencionar archivos de un proyecto, carpetas locales, Cowork, conectores ni herramientas específicas.
+- El insumo es lo que está en la conversación: pegado o adjunto. Si falta, se pide en el chat.
+- Escribir los comandos sin prefijo de plugin: `/resumir`, no `/cowork:resumir`.
 
 ## 2. Frontmatter
 
@@ -63,6 +69,7 @@ description: "[Qué hace y qué entrega]. Usar cuando el mensaje empiece con /no
 
 ## Manejo de errores
 - **Comando sin contenido:** pedir en un solo mensaje [insumo mínimo].
+- **Insumo mencionado pero no disponible:** pedir que lo adjunten o peguen en el chat. No buscarlo en otra parte ni deducir su contenido.
 - **Falta información crítica:** hacer máximo 2 preguntas breves antes de redactar.
 - **Falta información no crítica:** entregar lo posible y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** indicar dónde se interrumpe y trabajar solo con lo disponible.
@@ -98,7 +105,8 @@ Usar el texto exacto. [Interno]
 ## 6. Checklist antes del commit
 
 - [ ] La carpeta y `name` son iguales, y `description` tiene sus tres partes.
-- [ ] `SKILL.md` tiene menos de 500 líneas y todos sus enlaces a `references/` abren.
+- [ ] `SKILL.md` tiene menos de 500 líneas y funciona sin otros archivos. Si enlaza alguno, el enlace abre.
+- [ ] `grep -niE "cowork|carpeta|project|del proyecto" skills/*/SKILL.md` no muestra dependencias del entorno.
 - [ ] Están las tres etiquetas y la sección "Manejo de errores".
 - [ ] Si se modificó una skill, el diff no elimina ninguna regla. Si elimina una, el PR dice cuál y por qué.
 - [ ] `evals/activacion.py` tiene al menos 3 casos de la skill: dos que deben activarla y uno parecido que no.
@@ -112,4 +120,6 @@ Usar el texto exacto. [Interno]
 - [Skill authoring best practices, Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - [Especificación de Agent Skills](https://agentskills.io/specification)
 - [Referencia de `plugin.json`, Claude Code](https://code.claude.com/docs/en/plugins/manifest-reference)
-- [Repositorio `anthropics/skills`](https://github.com/anthropics/skills): `skill-creator`, `docx` e `internal-comms`
+- [Repositorio `anthropics/skills`](https://github.com/anthropics/skills): `skill-creator` y `docx`
+- [Usar skills en Claude, centro de ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [Compatibilidad de plugins por plataforma](https://claude.com/docs/plugins/platform-support)

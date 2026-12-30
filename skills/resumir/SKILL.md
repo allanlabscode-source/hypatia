@@ -39,6 +39,7 @@ Respetar este orden.
 
 ## Manejo de errores
 - **Comando sin contenido:** pedir en un solo mensaje el texto o archivo por resumir.
+- **Insumo mencionado pero no disponible** (por ejemplo, un archivo que no está adjunto): pedir que lo adjunten o peguen en el chat. No buscarlo en otra parte ni deducir su contenido.
 - **Falta información crítica** (por ejemplo, el propósito no se entiende): hacer máximo 2 preguntas breves antes de redactar.
 - **Falta información no crítica:** entregar el resumen posible y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** resumir solo lo disponible y advertir al inicio: "Resumen parcial: el original se interrumpe en [punto]".

@@ -50,6 +50,7 @@ Incluir las cuatro secciones, en este orden.
 
 ## Manejo de errores
 - **Comando sin contenido:** pedir en un solo mensaje el texto, archivo o plan por revisar. No criticar en abstracto.
+- **Insumo mencionado pero no disponible** (por ejemplo, un archivo que no está adjunto): pedir que lo adjunten o peguen en el chat. No buscarlo en otra parte ni deducir su contenido.
 - **Falta información crítica** (por ejemplo, un objetivo o público que cambia el análisis): hacer máximo 2 preguntas breves antes de redactar.
 - **Falta información no crítica:** entregar el análisis posible y marcar el resto como "Dato faltante".
 - **Texto incompleto o cortado:** indicar dónde se interrumpe, revisar solo lo disponible y señalar qué no se pudo evaluar.
