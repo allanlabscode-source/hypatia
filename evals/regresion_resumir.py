@@ -53,7 +53,7 @@ assert not fallas(_base.format("- Andes Software ofreció soporte extendido; pre
 
 
 def resumir(_):
-    r = subprocess.run(["claude", "-p", "/cowork:resumir " + CORREO, "--plugin-dir", str(PLUGIN)],
+    r = subprocess.run(["claude", "-p", "/hypatia:resumir " + CORREO, "--plugin-dir", str(PLUGIN)],
                        capture_output=True, text=True, timeout=300, cwd=tempfile.mkdtemp(), stdin=subprocess.DEVNULL)
     if r.returncode:
         raise RuntimeError(r.stdout[-300:] + r.stderr[-300:])
