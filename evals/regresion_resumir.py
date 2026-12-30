@@ -39,7 +39,7 @@ def fallas(resumen):
     f = []
     if len(puntos) > 5:
         f.append(f"{len(puntos)} puntos clave")
-    if not any("soporte extendido" in l and re.search(r"ofreci|ofert|ofrec", l) and "Dato faltante" in l for l in datos):
+    if not any("soporte extendido" in l.lower() and re.search(r"ofreci|ofert|ofrec", l) and "Dato faltante" in l for l in datos):
         f.append("el soporte extendido no conserva la oferta junto al precio faltante")
     if not any("06:00" in l and "4 horas" in l for l in ventana) or not all("1 de febrero" in l for l in ventana):
         f.append("fecha, hora y duración del corte están separadas")

@@ -113,6 +113,7 @@ Usar el texto exacto. [Interno]
 - [ ] `claude plugin validate .` termina en "Validation passed".
 - [ ] `python3 evals/activacion.py` se ejecutó y su resultado está en el PR. Si no se ejecutó, el PR dice "No ejecutado".
 - [ ] Si se modificó `resumir`, `python3 evals/regresion_resumir.py` pasa.
+- [ ] Si se modificó `acta`, `comparar`, `decidir`, `requisitos` o `verificar`, se ejecutó `python3 evals/trampas.py <skill>` y su resultado está en el PR.
 - [ ] Se probó al menos una respuesta real de la skill contra su formato de salida.
 - [ ] La versión subió en `.claude-plugin/plugin.json` según SemVer, `CHANGELOG.md` describe el cambio y el README incluye la skill.
 

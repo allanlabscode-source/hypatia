@@ -1,6 +1,6 @@
 ---
 name: resumir
-description: "Transforma ideas en bruto, notas, textos largos o PDFs en un resumen corto y escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Usar cuando el mensaje empiece con /resumir, o cuando se pida resumir, sintetizar, acortar, pasar en limpio o dejar escaneable un texto, unas notas o un archivo. No usar para traducir, corregir ortografía, responder una pregunta puntual sobre un texto, evaluar su calidad (usar critica) ni redactar contenido nuevo (usar roles con copy)."
+description: "Transforma ideas en bruto, notas, textos largos o PDFs en un resumen corto y escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Usar cuando el mensaje empiece con /resumir, o cuando se pida resumir, sintetizar, acortar, pasar en limpio o dejar escaneable un texto, unas notas o un archivo. No usar para traducir, corregir ortografía, responder una pregunta puntual sobre un texto, evaluar su calidad (usar critica), extraer acuerdos y responsables de un hilo o reunión (usar acta) ni redactar contenido nuevo (usar roles con copy)."
 ---
 
 # Skill: Resumen escaneable

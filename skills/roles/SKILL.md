@@ -1,6 +1,6 @@
 ---
 name: roles
-description: "Responde desde un rol de trabajo con entregables fijos: pm (alcance, criterios de aceptación y riesgos), dev (enfoque técnico, implementación y pasos de prueba), qa (escenarios, inconsistencias y veredicto con evidencia) o copy (textos listos para usar). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, cuando se invoque esta skill con uno de esos roles, o cuando se pida actuar como PM, desarrollador, QA o redactor. No usar para preguntas generales sobre esos roles, para tareas de código o redacción que no nombran un rol, para resumir (usar resumir) ni para una revisión crítica general (usar critica)."
+description: "Responde desde un rol de trabajo con entregables fijos: pm (alcance, criterios de aceptación y riesgos), dev (enfoque técnico, implementación y pasos de prueba), qa (escenarios, inconsistencias y veredicto con evidencia) o copy (textos listos para usar). Usar cuando el mensaje empiece con /pm, /dev, /qa o /copy, cuando se invoque esta skill con uno de esos roles, o cuando se pida actuar como PM, desarrollador, QA o redactor. No usar para preguntas generales sobre esos roles, para tareas de código o redacción que no nombran un rol, para aclarar un encargo ambiguo (usar requisitos), para resumir (usar resumir) ni para una revisión crítica general (usar critica)."
 ---
 
 # Skill: Roles de trabajo

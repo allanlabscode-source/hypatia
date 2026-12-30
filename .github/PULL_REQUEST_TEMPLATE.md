@@ -7,6 +7,7 @@
 | `claude plugin validate .` | No ejecutado |
 | `python3 evals/activacion.py` | No ejecutado |
 | `python3 evals/regresion_resumir.py` (si cambió `resumir`) | No ejecutado |
+| `python3 evals/trampas.py` (si cambió `acta`, `comparar`, `decidir`, `requisitos` o `verificar`) | No ejecutado |
 
 ## Checklist
 

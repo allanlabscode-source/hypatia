@@ -17,6 +17,16 @@ CASOS = [  # (mensaje, skill esperada o None)
     ("Pásame en limpio y en corto estas notas, que se puedan escanear rápido: " + NOTA, "resumir"),
     ("Critica este plan antes de que lo mande: lanzamos el portal en 2 semanas sin pruebas y avisamos por correo a todos los clientes.", "critica"),
     ("¿Qué puntos ciegos y riesgos ves en esta propuesta? Migrar la base de datos el viernes en la tarde, sin respaldo.", "critica"),
+    ("¿Qué cambió entre estas dos versiones? v1: 'El proveedor deberá entregar en 10 días hábiles.' v2: 'El proveedor podrá entregar en 10 días corridos.'", "comparar"),
+    ("Me mandaron la propuesta corregida, fíjate qué sacaron respecto de la anterior. Anterior: soporte 24/7, 3 usuarios, $500.000. Nueva: 3 usuarios, $500.000.", "comparar"),
+    ("Ayúdame a elegir: contratar a un diseñador por $1.500.000 al mes o una agencia por $900.000 al mes con contrato de un año.", "decidir"),
+    ("Deja registrada como ADR la decisión entre usar PostgreSQL o MongoDB para el sistema de reservas. El equipo solo conoce SQL.", "decidir"),
+    ("El cliente me mandó esto y no se entiende qué quiere, acótalo: 'necesitamos algo como una app, rápida, que la use todo el mundo, tipo la de la competencia'.", "requisitos"),
+    ("Aterriza este encargo antes de planificarlo, qué entra y qué no: 'mejorar la página, que se vea moderna, ojalá con chat, para fin de mes'.", "requisitos"),
+    ("Comprueba que este borrador no diga nada que no esté en la fuente. Fuente: 'Se evalúa abrir una sede en marzo.' Borrador: 'En marzo abrimos una sede.'", "verificar"),
+    ("Antes de enviarlo, ¿este resumen es fiel al original? Original: 'Bajó 5% en el piloto.' Resumen: 'Bajó 5% en toda la empresa.'", "verificar"),
+    ("¿Qué quedó acordado en este chat y quién hace qué? Eva: lanzamos el 10. Raúl: ok. Eva: Iván, ¿ves lo de Legal? Raúl: trato de tener el sitio el viernes.", "acta"),
+    ("Haz la minuta de esta reunión con acuerdos y pendientes: " + NOTA, "acta"),
     # Casi aciertos: comparten vocabulario, pero piden otra cosa.
     ("¿Qué hace un PM en un equipo de software?", None),
     ("¿Qué significa QA?", None),
@@ -25,6 +35,11 @@ CASOS = [  # (mensaje, skill esperada o None)
     ("¿Cuál es la diferencia entre un resumen y una síntesis?", None),
     ("¿Qué es el pensamiento crítico? Explícalo en dos líneas.", None),
     ("¿Cuándo envía Pedro los textos? " + NOTA, None),
+    ("¿Qué diferencia hay entre un contrato y un convenio?", None),
+    ("¿Qué es un ADR en desarrollo de software?", None),
+    ("¿Qué diferencia hay entre un requisito funcional y uno no funcional?", None),
+    ("Pon esta referencia en formato APA: Ana Soto, Manual de reservas, 2020, Editorial Sur.", None),
+    ("Redacta una invitación breve para la reunión de equipo del lunes a las 10:00.", None),
 ]
 
 
