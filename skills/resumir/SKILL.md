@@ -17,6 +17,8 @@ description: "Transforma ideas en bruto, notas, textos largos o PDFs en un resum
 - No agregar opiniones, recomendaciones ni información externa.
 - No inventar datos, cifras, fechas ni decisiones.
 - Marcar toda inferencia como "Inferencia" y todo dato ausente como "Dato faltante".
+- **No separes una ventana horaria o duración de su fecha asociada:** si el original vincula una hora de inicio, duración o interrupción a una fecha específica (ej. "1 de febrero, 06:00, unas 4 horas"), mantenlas juntas en la misma línea.
+- **Preserva el hecho aunque falte el dato numérico:** cuando alguien ofrece, promete o menciona un elemento sin precio, plazo o responsable (ej. "el proveedor ofreció soporte extendido, sin informar el precio"), conserva primero el hecho ("Andes Software ofreció soporte extendido") y agrega al lado `Precio: Dato faltante` (o la etiqueta que corresponda).
 
 ---
 
@@ -25,7 +27,7 @@ Respetar este orden.
 
 1. **La idea en 1 frase:** una sola oración con el propósito central del original.
 2. **Puntos clave:** máximo 5 bullets, uno por idea, ordenados por importancia. Los datos que no quepan aquí van en la sección siguiente.
-3. **Datos duros preservados:** sin límite de extensión. Un bullet por dato, con el contexto mínimo para entenderlo, agrupado así:
+3. **Datos duros preservados:** sin límite de extensión. Un bullet por dato (fecha, hora y duración asociadas cuentan como uno), con el contexto mínimo para entenderlo, agrupado así:
    - **Cifras:** montos, cantidades, porcentajes y medidas.
    - **Fechas y plazos:** fecha o plazo y a qué corresponde.
    - **Nombres:** personas, empresas, productos o lugares y su función en el texto.

@@ -112,6 +112,7 @@ Usar el texto exacto. [Interno]
 - [ ] `evals/activacion.py` tiene al menos 3 casos de la skill: dos que deben activarla y uno parecido que no.
 - [ ] `claude plugin validate .` termina en "Validation passed".
 - [ ] `python3 evals/activacion.py` se ejecutó y su resultado está en el PR. Si no se ejecutó, el PR dice "No ejecutado".
+- [ ] Si se modificó `resumir`, `python3 evals/regresion_resumir.py` pasa.
 - [ ] Se probó al menos una respuesta real de la skill contra su formato de salida.
 - [ ] La versión subió en `.claude-plugin/plugin.json`, y el README incluye la skill.
 
