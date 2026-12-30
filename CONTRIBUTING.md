@@ -15,6 +15,7 @@
    claude plugin validate .
    python3 evals/activacion.py
    python3 evals/regresion_resumir.py   # si cambiaste resumir
+   python3 evals/trampas.py <skill>     # si cambiaste acta, comparar, decidir, requisitos o verificar
    ```
 
 4. Registra el cambio en `CHANGELOG.md`.

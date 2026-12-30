@@ -1,12 +1,12 @@
 {
   "name": "hypatia",
   "owner": { "name": "Allan" },
-  "description": "Skills de trabajo en español: roles, resumir y critica.",
+  "description": "Skills de trabajo en español: acta, comparar, critica, decidir, requisitos, resumir, roles y verificar.",
   "plugins": [
     {
       "name": "hypatia",
       "source": "./",
-      "description": "Roles de trabajo, resumen escaneable y revisión crítica en español."
+      "description": "Ocho skills en español para acotar, planificar, decidir, comparar, resumir, criticar y verificar."
     }
   ]
 }

@@ -31,7 +31,7 @@ El plugin queda en tu cuenta y sus skills cargan en el chat, en Cowork y en Clau
 
 ## C. Skills sueltas
 
-1. Comprime cada carpeta de `skills/` (`roles`, `resumir`, `critica`) en su propio `.zip`.
+1. Comprime cada carpeta de `skills/` (`acta`, `comparar`, `critica`, `decidir`, `requisitos`, `resumir`, `roles`, `verificar`) en su propio `.zip`.
 2. Súbelas en **Customize > Skills > + > Create skill > Upload a skill** ([ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
 
 ## D. Instrucciones personalizadas

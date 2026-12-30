@@ -1,6 +1,6 @@
 ---
 name: critica
-description: "Hace una revisión crítica constructiva de un texto, plan, propuesta o diseño: puntos débiles priorizados (Alto, Medio, Bajo), supuestos que podrían fallar y una solución concreta para cada problema. Usar cuando el mensaje empiece con /critica, o cuando se pida criticar, cuestionar o buscar riesgos, puntos ciegos o mejoras antes de ejecutar o publicar algo. No usar para probar contra criterios de aceptación ni emitir un veredicto (usar roles con qa), para resumir (usar resumir), para corregir solo la ortografía ni para explicar qué es el pensamiento crítico."
+description: "Hace una revisión crítica constructiva de un texto, plan, propuesta o diseño: puntos débiles priorizados (Alto, Medio, Bajo), supuestos que podrían fallar y una solución concreta para cada problema. Usar cuando el mensaje empiece con /critica, o cuando se pida criticar, cuestionar o buscar riesgos, puntos ciegos o mejoras antes de ejecutar o publicar algo. No usar para probar contra criterios de aceptación ni emitir un veredicto (usar roles con qa), para resumir (usar resumir), para ver qué cambió entre versiones (usar comparar), para elegir entre alternativas (usar decidir), para corregir solo la ortografía ni para explicar qué es el pensamiento crítico."
 ---
 
 # Skill: Revisión crítica

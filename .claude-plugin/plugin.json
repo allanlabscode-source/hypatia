@@ -1,12 +1,12 @@
 {
   "name": "hypatia",
   "displayName": "Hypatia",
-  "version": "2.0.0",
-  "description": "Skills en español para planificar, desarrollar, probar, redactar, resumir y criticar, con reglas explícitas contra los datos inventados.",
+  "version": "2.1.0",
+  "description": "Skills en español para acotar, planificar, decidir, desarrollar, probar, redactar, resumir, comparar, criticar y verificar, con reglas explícitas contra los datos inventados.",
   "author": { "name": "Allan" },
   "homepage": "https://github.com/allanlabscode-source/hypatia#readme",
   "repository": "https://github.com/allanlabscode-source/hypatia",
   "license": "MIT",
-  "keywords": ["skills", "español", "productividad", "roles", "resumen", "revision-critica", "qa"],
+  "keywords": ["skills", "español", "productividad", "roles", "resumen", "revision-critica", "qa", "comparacion", "decisiones", "requisitos", "verificacion", "actas"],
   "skills": "./skills/"
 }

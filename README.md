@@ -2,11 +2,11 @@
 
 **Lo que falta, se marca. Lo que se afirma, se prueba.**
 
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.0-blue)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.1.0-blue)](CHANGELOG.md)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Estado](https://img.shields.io/badge/estado-estable-brightgreen)](CHANGELOG.md)
 
-Hypatia es un plugin de Claude con tres skills en español para planificar, desarrollar, probar, redactar, resumir y criticar. Cada skill tiene un formato de salida fijo y reglas explícitas contra los datos inventados.
+Hypatia es un plugin de Claude con ocho skills en español para acotar, planificar, decidir, desarrollar, probar, redactar, resumir, comparar, criticar y verificar. Cada skill tiene un formato de salida fijo y reglas explícitas contra los datos inventados.
 
 ## Qué problema resuelve
 
@@ -19,6 +19,22 @@ Al pedir un resumen, un plan o una revisión a un modelo de lenguaje, el resulta
 | [`roles`](skills/roles/SKILL.md) | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
 | [`resumir`](skills/resumir/SKILL.md) | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos |
 | [`critica`](skills/critica/SKILL.md) | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
+| [`acta`](skills/acta/SKILL.md) | `/acta`, `/sintetizar` | Acuerdos vigentes, compromisos con dueño y firmeza, bloqueos y lo que quedó sin cerrar en una conversación |
+| [`requisitos`](skills/requisitos/SKILL.md) | `/requisitos`, `/acotar` | Alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo |
+| [`comparar`](skills/comparar/SKILL.md) | `/comparar`, `/diff` | Cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas |
+| [`decidir`](skills/decidir/SKILL.md) | `/decidir`, `/adr` | Una recomendación con su reversibilidad, el supuesto que la cambiaría y criterios de salida |
+| [`verificar`](skills/verificar/SKILL.md) | `/verificar`, `/citas` | Cada afirmación de un borrador contrastada con su fuente, y el texto corregido |
+
+### Cómo se encadenan
+
+| Situación | Orden sugerido |
+|---|---|
+| Llega un encargo confuso | `/requisitos`, `/pm`, `/critica`, `/dev`, `/qa` |
+| Llega un hilo o una reunión | `/acta`, `/decidir` si hay desacuerdo, `/pm` |
+| Llega una versión nueva de un documento | `/comparar`, `/critica`, `/decidir` |
+| Se va a enviar o publicar un texto | `/copy` o `/resumir`, `/verificar` |
+
+Cada skill también funciona sola.
 
 ## Principios de diseño
 
@@ -42,7 +58,7 @@ Requiere [Claude Code](https://code.claude.com/docs) instalado y con sesión ini
 
 ### En la aplicación de Claude
 
-1. Descarga `hypatia-2.0.0.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases).
+1. Descarga `hypatia-2.1.0.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases).
 2. Activa la ejecución de código en **Settings > Capabilities**.
 3. Abre **Customize > Plugins > Add > Upload plugin** y sube el `.zip`.
 
@@ -56,6 +72,11 @@ En cualquier chat, pide la tarea con tus palabras:
 Actúa como QA y revisa esta pantalla: …
 Resume estas notas sin perder ningún dato: …
 Critica este plan antes de que lo envíe: …
+¿Qué quedó acordado en este hilo y quién hace qué? …
+Acota este encargo antes de planificarlo: …
+¿Qué cambió entre estas dos versiones? …
+Ayúdame a elegir entre estas opciones: …
+Comprueba que este borrador sea fiel a la fuente: …
 ```
 
 En Claude Code también puedes invocar cada skill por su nombre:
@@ -64,9 +85,14 @@ En Claude Code también puedes invocar cada skill por su nombre:
 /hypatia:roles qa …
 /hypatia:resumir …
 /hypatia:critica …
+/hypatia:acta …
+/hypatia:requisitos …
+/hypatia:comparar …
+/hypatia:decidir …
+/hypatia:verificar …
 ```
 
-`/pm`, `/dev`, `/qa` y `/copy` son modos de la skill `roles`, no entradas separadas del menú.
+`/pm`, `/dev`, `/qa` y `/copy` son modos de la skill `roles`, no entradas separadas del menú. Los segundos nombres de las demás, como `/diff` o `/adr`, tampoco lo son: funcionan al escribirlos en el mensaje.
 
 ### Ejemplo: resumir una reunión
 
@@ -130,9 +156,12 @@ Requieren Python 3.9 o superior y Claude Code con sesión iniciada. Hacen llamad
 
 ```bash
 claude plugin validate .             # Valida los manifiestos y las skills
-python3 evals/activacion.py          # 14 casos: ¿se activa la skill correcta?
+python3 evals/activacion.py          # 29 casos: ¿se activa la skill correcta?
 python3 evals/regresion_resumir.py   # 3 corridas: formato y datos de resumir
+python3 evals/trampas.py             # 5 casos trampa: acta, comparar, decidir, requisitos y verificar
 ```
+
+Para comparar con un pedido simple, ejecuta también `python3 evals/trampas.py --sin-skill`. Otro modelo evalúa las respuestas, así que el resultado orienta, pero no reemplaza tu lectura.
 
 `roles` y `critica` tienen evaluación de activación, pero todavía no de formato de salida.
 

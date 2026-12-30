@@ -4,6 +4,22 @@ Todos los cambios relevantes de Hypatia se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [2.1.0] - 2026-12-30
+
+### Agregado
+- `comparar` (`/comparar`, `/diff`): cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas.
+- `decidir` (`/decidir`, `/adr`): registro de decisión con restricciones, reversibilidad, supuestos críticos y criterios de salida.
+- `requisitos` (`/requisitos`, `/acotar`): alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo.
+- `verificar` (`/verificar`, `/citas`): auditoría de un borrador contra su fuente, afirmación por afirmación.
+- `acta` (`/acta`, `/sintetizar`): acuerdos vigentes, compromisos, bloqueos y temas sin cerrar de una conversación.
+- `evals/trampas.py`, que prueba las cinco skills con casos trampa y permite compararlas con un pedido simple.
+
+### Cambiado
+- Las descripciones de `roles`, `resumir` y `critica` derivan a las skills nuevas. Sus reglas y formatos no cambiaron.
+
+### Corregido
+- `evals/regresion_resumir.py` rechazaba una respuesta correcta si "Soporte extendido" empezaba con mayúscula.
+
 ## [2.0.0] - 2026-12-30
 
 ### Cambiado
