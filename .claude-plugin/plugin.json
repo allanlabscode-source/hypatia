@@ -1,0 +1,7 @@
+{
+  "name": "cowork",
+  "version": "1.0.0",
+  "description": "Comandos de trabajo en español: roles (/pm, /dev, /qa, /copy), resumen escaneable (/resumir) y revisión crítica (/critica).",
+  "author": { "name": "Bryan" },
+  "skills": "./skills/"
+}

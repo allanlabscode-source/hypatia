@@ -1,0 +1,11 @@
+{
+  "name": "claude-cowork-skills",
+  "owner": { "name": "Bryan" },
+  "plugins": [
+    {
+      "name": "cowork",
+      "source": "./",
+      "description": "Roles de trabajo, resumen escaneable y revisión crítica en español."
+    }
+  ]
+}
