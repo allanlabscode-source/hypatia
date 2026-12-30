@@ -1,56 +1,145 @@
-# cowork
+# Hypatia
 
-Plugin de Claude con tres skills en español. Funcionan en cualquier chat: no necesitan un proyecto, archivos locales ni una sesión de Cowork. `cowork` es solo el nombre del plugin.
+**Lo que falta, se marca. Lo que se afirma, se prueba.**
 
-| Skill | Comando | Qué hace |
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.0-blue)](CHANGELOG.md)
+[![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+[![Estado](https://img.shields.io/badge/estado-estable-brightgreen)](CHANGELOG.md)
+
+Hypatia es un plugin de Claude con tres skills en español para planificar, desarrollar, probar, redactar, resumir y criticar. Cada skill tiene un formato de salida fijo y reglas explícitas contra los datos inventados.
+
+## Qué problema resuelve
+
+Al pedir un resumen, un plan o una revisión a un modelo de lenguaje, el resultado puede cambiar de estructura en cada intento, perder una cifra o completar un dato que nadie entregó. Hypatia fija qué debe contener cada respuesta y qué hacer cuando falta información.
+
+## Skills
+
+| Skill | Comandos | Entrega |
 |---|---|---|
-| `roles` | `/pm`, `/dev`, `/qa`, `/copy` | Responde desde el rol elegido con sus entregables obligatorios |
-| `resumir` | `/resumir` | Resumen corto que conserva todos los datos duros |
-| `critica` | `/critica` | Puntos débiles priorizados, cada uno con su solución |
+| [`roles`](skills/roles/SKILL.md) | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
+| [`resumir`](skills/resumir/SKILL.md) | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos |
+| [`critica`](skills/critica/SKILL.md) | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
 
-## Cómo usarlas
+## Principios de diseño
 
-- **Con palabras, en cualquier chat:** "actúa como QA y revisa esto", "resume este texto", "critica este plan". Claude activa la skill según el pedido.
-- **Con comando, en Claude Code:** `/cowork:roles qa`, `/cowork:resumir`, `/cowork:critica`.
-- **Dato faltante:** la documentación consultada no dice si en un chat normal las skills de un plugin aparecen al escribir `/`.
+- **No inventar.** Lo que no está en el material se marca como `Dato faltante`; lo que se deduce, como `Inferencia`.
+- **No resolver contradicciones en silencio.** Se muestran ambas versiones, marcadas como `Contradicción en el original`, y se pide una decisión.
+- **Exigir evidencia.** `/qa` solo marca "Pasa" si hay evidencia. Sin ejecución, el veredicto es "Con observaciones".
+- **Funcionar en cualquier chat.** Cada `SKILL.md` contiene todas sus reglas y no depende de otros archivos.
 
-`/pm`, `/dev`, `/qa` y `/copy` son modos de `roles`: no aparecen como entradas separadas del menú.
+Estas reglas guían al modelo, pero no garantizan el resultado. Revisa los datos importantes antes de usarlos.
 
 ## Instalación
 
-Los nombres de menú vienen de la documentación oficial consultada el 2026-12-30. **Dato faltante:** ninguno se verificó en la interfaz.
+### En Claude Code
 
-### Opción A: plugin en la cuenta (recomendada)
+Requiere [Claude Code](https://code.claude.com/docs) instalado y con sesión iniciada. Dentro de una sesión, escribe:
 
-El plugin queda guardado en la cuenta, y sus skills cargan en chat (web, escritorio y móvil), Cowork y Claude Code ([compatibilidad](https://claude.com/docs/plugins/platform-support), [guía](https://claude.com/docs/cowork/guide/plugins)).
-
-1. Activar la ejecución de código en Settings > Capabilities. Las skills la necesitan ([ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
-2. Abrir Customize > Plugins > Add > Upload plugin y subir el `.zip` del plugin.
-3. En un chat nuevo, fuera de cualquier proyecto, escribir: "Usa la skill resumir con este texto: …".
-
-**Dato faltante:** si el plan Free permite subir plugins, y si "Add marketplace" lee repositorios privados en cuentas individuales.
-
-En Claude Code, como alternativa:
-
-```
-/plugin marketplace add allanlabscode-source/claude-cowork-skills
-/plugin install cowork@claude-cowork-skills
+```text
+/plugin marketplace add allanlabscode-source/hypatia
+/plugin install hypatia@hypatia
 ```
 
-### Opción B: skills sueltas
+### En la aplicación de Claude
 
-Si no se puede subir el plugin: comprimir cada carpeta de `skills/` (`roles`, `resumir`, `critica`) en su propio `.zip` y subirlas en Customize > Skills > + > Create skill > Upload a skill. Disponible en todos los planes, según la [ayuda](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+1. Descarga `hypatia-2.0.0.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases).
+2. Activa la ejecución de código en **Settings > Capabilities**.
+3. Abre **Customize > Plugins > Add > Upload plugin** y sube el `.zip`.
 
-### Opción C: fallback universal, sin plugin ni skills
+La [guía de instalación](docs/instalacion.md) explica cómo cargar skills sueltas y cómo usarlas sin plugin. Si vienes de la versión 1.x, sigue antes los [pasos de migración](CHANGELOG.md#migración).
 
-1. Abrir el `SKILL.md` que se quiera usar y copiar todo lo que está **debajo** del segundo `---` del inicio.
-2. Pegarlo en Settings > "Instructions for Claude", que se aplica a todas las conversaciones ([ayuda](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)).
-3. Escribir encima esta línea: `Aplica lo siguiente solo cuando mi mensaje empiece con uno de estos comandos o pida esa tarea. En los demás casos, ignóralo.`
+## Uso rápido
 
-Si solo se necesita en una conversación, pegar el mismo texto como primer mensaje. **Dato faltante:** el límite de caracteres de ese campo. Si no caben las tres, pegar primero la más usada.
+En cualquier chat, pide la tarea con tus palabras:
 
-No usar la opción C junto con la A o la B: las reglas quedarían duplicadas.
+```text
+Actúa como QA y revisa esta pantalla: …
+Resume estas notas sin perder ningún dato: …
+Critica este plan antes de que lo envíe: …
+```
 
-## Agregar o cambiar skills
+En Claude Code también puedes invocar cada skill por su nombre:
 
-Seguir [STANDARDS.md](STANDARDS.md).
+```text
+/hypatia:roles qa …
+/hypatia:resumir …
+/hypatia:critica …
+```
+
+`/pm`, `/dev`, `/qa` y `/copy` son modos de la skill `roles`, no entradas separadas del menú.
+
+### Ejemplo: resumir una reunión
+
+Los datos son ficticios. La salida es una respuesta real de la versión 2.0.0 y puede variar entre ejecuciones.
+
+**Entrada**
+
+```text
+/hypatia:resumir Reunión del 3 de marzo: Ana dijo que el portal podría salir el 15 de abril si legal aprueba los textos. Hay $4.200.000 de presupuesto. Alguien tiene que avisar a soporte.
+```
+
+**Salida**
+
+> **La idea en 1 frase:** el portal podría salir el 15 de abril si legal aprueba los textos.
+>
+> **Puntos clave**
+> - La salida depende de que legal apruebe los textos.
+> - Hay $4.200.000 de presupuesto.
+> - Falta avisar a soporte, sin responsable definido.
+>
+> **Datos duros preservados**
+> - **Cifras:** $4.200.000 de presupuesto.
+> - **Fechas y plazos:**
+>   - 3 de marzo: reunión.
+>   - 15 de abril: posible salida del portal.
+> - **Nombres:** Ana, informó la posible salida del portal.
+> - **Condiciones:** legal debe aprobar los textos para que el portal pueda salir el 15 de abril.
+>
+> **Próximo paso / Acción requerida**
+> - Avisar a soporte. Responsable: Dato faltante. Plazo: Dato faltante.
+
+### Ejemplo: revisar con `/qa` sin pruebas ejecutadas
+
+**Entrada**
+
+```text
+/hypatia:roles qa Pantalla de login. CA-1: con clave correcta, el usuario entra al panel. CA-2: con clave errada, aparece un mensaje de error.
+```
+
+**Extracto de la salida**
+
+> **Con observaciones:** los criterios tienen vacíos y ningún escenario se ha ejecutado.
+>
+> - **Motivo:** Vacío y Sin ejecución.
+> - **Bloquea el avance:** Nada confirmado.
+
+## Estructura del repositorio
+
+```text
+.claude-plugin/   Manifiestos del plugin y de su marketplace
+.github/          Plantillas de issues y pull requests
+docs/             Guía de instalación y estándar de skills
+evals/            Evaluaciones con llamadas reales al modelo
+scripts/          Empaquetado del plugin
+skills/           Una carpeta por skill, con su SKILL.md
+```
+
+## Evaluaciones
+
+Requieren Python 3.9 o superior y Claude Code con sesión iniciada. Hacen llamadas reales al modelo, que consumen uso de tu cuenta.
+
+```bash
+claude plugin validate .             # Valida los manifiestos y las skills
+python3 evals/activacion.py          # 14 casos: ¿se activa la skill correcta?
+python3 evals/regresion_resumir.py   # 3 corridas: formato y datos de resumir
+```
+
+`roles` y `critica` tienen evaluación de activación, pero todavía no de formato de salida.
+
+## Contribuir
+
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) para proponer un cambio y el [estándar de skills](docs/estandar-skills.md) para crear o modificar una skill.
+
+## Licencia
+
+[MIT](LICENSE)

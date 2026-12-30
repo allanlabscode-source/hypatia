@@ -1,0 +1,16 @@
+# Artefactos de scripts/empaquetar.sh
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Configuración local y secretos
+.claude/settings.local.json
+.env
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

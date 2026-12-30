@@ -39,7 +39,7 @@ def skill_elegida(mensaje):
         if e.get("type") == "assistant":
             for b in e["message"]["content"]:
                 if b.get("type") == "tool_use" and b["name"] == "Skill":
-                    return b["input"].get("skill", "").removeprefix("cowork:")
+                    return b["input"].get("skill", "").removeprefix("hypatia:")
     return None
 
 

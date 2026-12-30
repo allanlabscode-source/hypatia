@@ -1,0 +1,51 @@
+# Contribuir a Hypatia
+
+## Antes de empezar
+
+- Para un error o una skill nueva, abre primero un issue con la plantilla correspondiente.
+- No incluyas datos personales ni confidenciales en issues, ejemplos o evaluaciones. Usa datos ficticios.
+
+## Proponer un cambio
+
+1. Crea una rama desde `main`.
+2. Si cambias una skill, sigue el [estándar de skills](docs/estandar-skills.md) y su checklist.
+3. Valida y evalúa:
+
+   ```bash
+   claude plugin validate .
+   python3 evals/activacion.py
+   python3 evals/regresion_resumir.py   # si cambiaste resumir
+   ```
+
+4. Registra el cambio en `CHANGELOG.md`.
+5. Abre un pull request con el resultado de las evaluaciones. Si no ejecutaste alguna, escribe "No ejecutado".
+
+No se aceptan cambios que quiten o suavicen las reglas de no inventar, conservar los datos duros o exigir evidencia en `/qa`.
+
+## Agregar una skill
+
+1. Crea `skills/<nombre>/SKILL.md` a partir de la [plantilla mínima](docs/estandar-skills.md#3-plantilla-mínima-de-skillmd).
+2. Agrega al menos 3 casos en `evals/activacion.py`: dos que la activen y uno parecido que no.
+3. Agrégala a la tabla de skills del `README.md`.
+
+## Versiones
+
+Hypatia usa [SemVer](https://semver.org/lang/es/):
+
+| Tipo | Cuándo |
+|---|---|
+| Mayor | Cambia o desaparece un comando, una skill o una sección obligatoria de la salida |
+| Menor | Se agrega una skill, un rol o una capacidad compatible |
+| Parche | Se corrige una regla o la documentación, sin cambiar el formato |
+
+Al publicar una versión, actualiza `.claude-plugin/plugin.json`, `CHANGELOG.md`, y la insignia y el nombre del `.zip` en el `README.md`.
+
+## Empaquetar
+
+```bash
+scripts/empaquetar.sh
+```
+
+Genera `dist/hypatia-<versión>.zip` a partir del último commit; los cambios sin commit no se incluyen. Para otra versión, pasa su etiqueta: `scripts/empaquetar.sh v2.0.0`.
+
+Requiere Git, Bash y Python 3. `dist/` no se versiona: el `.zip` se adjunta al release de GitHub.

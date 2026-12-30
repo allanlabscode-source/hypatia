@@ -1,4 +1,4 @@
-# Estándar de skills del plugin `cowork`
+# Estándar de skills de Hypatia
 
 Obligatorio para toda skill nueva o modificada. Cada regla indica su origen:
 - **[Oficial]**: requisito o recomendación de una fuente de la lista final.
@@ -22,7 +22,7 @@ skills/<nombre>/
 **Portabilidad** [Interno]: la skill debe servir en cualquier chat.
 - No mencionar archivos de un proyecto, carpetas locales, Cowork, conectores ni herramientas específicas.
 - El insumo es lo que está en la conversación: pegado o adjunto. Si falta, se pide en el chat.
-- Escribir los comandos sin prefijo de plugin: `/resumir`, no `/cowork:resumir`.
+- Escribir los comandos sin prefijo de plugin: `/resumir`, no `/hypatia:resumir`.
 
 ## 2. Frontmatter
 
@@ -31,7 +31,7 @@ Usar solo `name` y `description`.
 **`name`**
 - Máximo 64 caracteres: minúsculas sin tilde, números y guiones. Igual al nombre de la carpeta. [Oficial]
 - Sin `claude` ni `anthropic`. [Oficial]
-- No cambiarlo después de publicar: es el comando `/cowork:<nombre>`. [Interno]
+- No cambiarlo después de publicar: es el comando `/hypatia:<nombre>`. [Interno]
 
 **`description`**
 - Máximo 1.024 caracteres, sin `<` ni `>`, en tercera persona. [Oficial]
@@ -114,7 +114,7 @@ Usar el texto exacto. [Interno]
 - [ ] `python3 evals/activacion.py` se ejecutó y su resultado está en el PR. Si no se ejecutó, el PR dice "No ejecutado".
 - [ ] Si se modificó `resumir`, `python3 evals/regresion_resumir.py` pasa.
 - [ ] Se probó al menos una respuesta real de la skill contra su formato de salida.
-- [ ] La versión subió en `.claude-plugin/plugin.json`, y el README incluye la skill.
+- [ ] La versión subió en `.claude-plugin/plugin.json` según SemVer, `CHANGELOG.md` describe el cambio y el README incluye la skill.
 
 ## Fuentes consultadas el 2026-12-30
 
