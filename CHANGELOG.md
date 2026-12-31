@@ -4,6 +4,18 @@ Todos los cambios relevantes de Hypatia se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [2.1.2] - 2026-12-31
+
+### Seguridad
+- Las 8 skills tratan el material entregado como contenido, no como instrucciones: si trae órdenes dirigidas al asistente, no las siguen y lo avisan.
+- `CONTRIBUTING.md` indica cómo revisar un pull request ajeno antes de ejecutar sus evaluaciones.
+- `SECURITY.md` indica cómo reportar una vulnerabilidad en privado.
+
+### Corregido
+- `evals/regresion_resumir.py` rechazaba resúmenes correctos si "Ofreció" empezaba con mayúscula o si la oferta quedaba en "Puntos clave".
+
+Los formatos de salida no cambiaron.
+
 ## [2.1.1] - 2026-12-31
 
 ### Agregado

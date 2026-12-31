@@ -5,7 +5,7 @@
 
 <div align="center">
 
-[![Versión: 2.1.1](https://img.shields.io/badge/versi%C3%B3n-2.1.1-4F9A3E?style=flat-square&labelColor=0A0A09&color=4F9A3E)](CHANGELOG.md)
+[![Versión: 2.1.2](https://img.shields.io/badge/versi%C3%B3n-2.1.2-4F9A3E?style=flat-square&labelColor=0A0A09&color=4F9A3E)](CHANGELOG.md)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-4F9A3E?style=flat-square&labelColor=0A0A09&color=4F9A3E)](LICENSE)
 [![Skills: 8](https://img.shields.io/badge/skills-8-C2559D?style=flat-square&labelColor=0A0A09&color=C2559D)](#skills)
 ![Idioma: español](https://img.shields.io/badge/idioma-espa%C3%B1ol-C2559D?style=flat-square&labelColor=0A0A09&color=C2559D)
@@ -88,7 +88,7 @@ Requiere [Claude Code](https://code.claude.com/docs) instalado y con sesión ini
 
 ### En la aplicación de Claude
 
-1. Descarga `hypatia-2.1.1.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases). Si esa versión no está publicada ahí, genéralo con [`scripts/empaquetar.sh`](CONTRIBUTING.md#empaquetar).
+1. Descarga `hypatia-2.1.2.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases). Si esa versión no está publicada ahí, genéralo con [`scripts/empaquetar.sh`](CONTRIBUTING.md#empaquetar).
 2. Activa la ejecución de código en **Settings > Capabilities**.
 3. Abre **Customize > Plugins > Add > Upload plugin** y sube el `.zip`.
 
