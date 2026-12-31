@@ -1,29 +1,41 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-fija.webp">
+  <img src="assets/banner.webp" alt="Hypatia. Lo que falta, se marca. Lo que se afirma, se prueba. A la derecha, un retrato con corona de laurel dibujado con el texto de las skills." width="100%">
+</picture>
+
+<div align="center">
+
+[![Versión: 2.1.1](https://img.shields.io/badge/versi%C3%B3n-2.1.1-4F9A3E?style=flat-square&labelColor=0A0A09&color=4F9A3E)](CHANGELOG.md)
+[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-4F9A3E?style=flat-square&labelColor=0A0A09&color=4F9A3E)](LICENSE)
+[![Skills: 8](https://img.shields.io/badge/skills-8-C2559D?style=flat-square&labelColor=0A0A09&color=C2559D)](#skills)
+![Idioma: español](https://img.shields.io/badge/idioma-espa%C3%B1ol-C2559D?style=flat-square&labelColor=0A0A09&color=C2559D)
+
+</div>
+
 # Hypatia
-
-**Lo que falta, se marca. Lo que se afirma, se prueba.**
-
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.1.0-blue)](CHANGELOG.md)
-[![Licencia](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
-[![Estado](https://img.shields.io/badge/estado-estable-brightgreen)](CHANGELOG.md)
 
 Hypatia es un plugin de Claude con ocho skills en español para acotar, planificar, decidir, desarrollar, probar, redactar, resumir, comparar, criticar y verificar. Cada skill tiene un formato de salida fijo y reglas explícitas contra los datos inventados.
 
-## Qué problema resuelve
+## `Qué problema resuelve`
+
+*Mismo pedido, misma estructura.*
 
 Al pedir un resumen, un plan o una revisión a un modelo de lenguaje, el resultado puede cambiar de estructura en cada intento, perder una cifra o completar un dato que nadie entregó. Hypatia fija qué debe contener cada respuesta y qué hacer cuando falta información.
 
-## Skills
+## `Skills`
 
-| Skill | Comandos | Entrega |
-|---|---|---|
-| [`roles`](skills/roles/SKILL.md) | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
-| [`resumir`](skills/resumir/SKILL.md) | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos |
-| [`critica`](skills/critica/SKILL.md) | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
-| [`acta`](skills/acta/SKILL.md) | `/acta`, `/sintetizar` | Acuerdos vigentes, compromisos con dueño y firmeza, bloqueos y lo que quedó sin cerrar en una conversación |
-| [`requisitos`](skills/requisitos/SKILL.md) | `/requisitos`, `/acotar` | Alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo |
-| [`comparar`](skills/comparar/SKILL.md) | `/comparar`, `/diff` | Cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas |
-| [`decidir`](skills/decidir/SKILL.md) | `/decidir`, `/adr` | Una recomendación con su reversibilidad, el supuesto que la cambiaría y criterios de salida |
-| [`verificar`](skills/verificar/SKILL.md) | `/verificar`, `/citas` | Cada afirmación de un borrador contrastada con su fuente, y el texto corregido |
+*Ocho skills, un formato fijo para cada una.*
+
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Comandos | Entrega |
+|:---:|---|---|
+| <a href="skills/roles/SKILL.md"><img src="assets/skill-roles.webp" alt="roles" width="180"></a> | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
+| <a href="skills/resumir/SKILL.md"><img src="assets/skill-resumir.webp" alt="resumir" width="180"></a> | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Mantiene el hecho aunque falte su cifra, y la fecha junto a su hora y duración |
+| <a href="skills/critica/SKILL.md"><img src="assets/skill-critica.webp" alt="critica" width="180"></a> | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
+| <a href="skills/acta/SKILL.md"><img src="assets/skill-acta.webp" alt="acta" width="180"></a> | `/acta`, `/sintetizar` | Acuerdos vigentes, compromisos con dueño y firmeza, bloqueos y lo que quedó sin cerrar en una conversación |
+| <a href="skills/requisitos/SKILL.md"><img src="assets/skill-requisitos.webp" alt="requisitos" width="180"></a> | `/requisitos`, `/acotar` | Alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo |
+| <a href="skills/comparar/SKILL.md"><img src="assets/skill-comparar.webp" alt="comparar" width="180"></a> | `/comparar`, `/diff` | Cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas |
+| <a href="skills/decidir/SKILL.md"><img src="assets/skill-decidir.webp" alt="decidir" width="180"></a> | `/decidir`, `/adr` | Una recomendación con su reversibilidad, el supuesto que la cambiaría y criterios de salida |
+| <a href="skills/verificar/SKILL.md"><img src="assets/skill-verificar.webp" alt="verificar" width="180"></a> | `/verificar`, `/citas` | Cada afirmación de un borrador contrastada con su fuente, y el texto corregido |
 
 ### Cómo se encadenan
 
@@ -36,16 +48,34 @@ Al pedir un resumen, un plan o una revisión a un modelo de lenguaje, el resulta
 
 Cada skill también funciona sola.
 
-## Principios de diseño
+<img src="assets/divisor.webp" alt="" width="100%">
 
-- **No inventar.** Lo que no está en el material se marca como `Dato faltante`; lo que se deduce, como `Inferencia`.
-- **No resolver contradicciones en silencio.** Se muestran ambas versiones, marcadas como `Contradicción en el original`, y se pide una decisión.
+## `Principios de diseño`
+
+*Lo que ninguna skill puede saltarse.*
+
+Todas las skills usan estas tres etiquetas, con el texto exacto:
+
+| Etiqueta | Cuándo aparece | Qué hace la skill |
+|---|---|---|
+| `Inferencia` | La conclusión no está escrita en el material | La marca y no la presenta como un hecho |
+| `Dato faltante` | El dato no está en el material | Lo marca y no lo completa |
+| `Contradicción en el original` | Dos partes del material no coinciden | Muestra ambas y pide una decisión |
+
+Además:
+
+- **Conservar el hecho aunque falte el dato.** Si alguien ofrece algo sin decir el precio, `resumir` mantiene el ofrecimiento y agrega `Precio: Dato faltante`.
+- **No separar fecha, hora y duración.** "1 de febrero, 06:00, unas 4 horas" queda en una sola línea.
 - **Exigir evidencia.** `/qa` solo marca "Pasa" si hay evidencia. Sin ejecución, el veredicto es "Con observaciones".
 - **Funcionar en cualquier chat.** Cada `SKILL.md` contiene todas sus reglas y no depende de otros archivos.
 
 Estas reglas guían al modelo, pero no garantizan el resultado. Revisa los datos importantes antes de usarlos.
 
-## Instalación
+<img src="assets/divisor.webp" alt="" width="100%">
+
+## `Instalación`
+
+*Dos líneas en Claude Code, un .zip en la aplicación.*
 
 ### En Claude Code
 
@@ -58,13 +88,15 @@ Requiere [Claude Code](https://code.claude.com/docs) instalado y con sesión ini
 
 ### En la aplicación de Claude
 
-1. Descarga `hypatia-2.1.0.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases).
+1. Descarga `hypatia-2.1.1.zip` desde [Releases](https://github.com/allanlabscode-source/hypatia/releases). Si esa versión no está publicada ahí, genéralo con [`scripts/empaquetar.sh`](CONTRIBUTING.md#empaquetar).
 2. Activa la ejecución de código en **Settings > Capabilities**.
 3. Abre **Customize > Plugins > Add > Upload plugin** y sube el `.zip`.
 
 La [guía de instalación](docs/instalacion.md) explica cómo cargar skills sueltas y cómo usarlas sin plugin. Si vienes de la versión 1.x, sigue antes los [pasos de migración](CHANGELOG.md#migración).
 
-## Uso rápido
+## `Uso rápido`
+
+*Con tus palabras o por su nombre.*
 
 En cualquier chat, pide la tarea con tus palabras:
 
@@ -139,18 +171,25 @@ Los datos son ficticios. La salida es una respuesta real de la versión 2.0.0 y 
 > - **Motivo:** Vacío y Sin ejecución.
 > - **Bloquea el avance:** Nada confirmado.
 
-## Estructura del repositorio
+## `Estructura del repositorio`
+
+*Dónde está cada cosa.*
 
 ```text
 .claude-plugin/   Manifiestos del plugin y de su marketplace
+assets/           Banner, logo e imágenes de esta portada
 .github/          Plantillas de issues y pull requests
 docs/             Guía de instalación y estándar de skills
 evals/            Evaluaciones con llamadas reales al modelo
-scripts/          Empaquetado del plugin
+scripts/          Empaquetado del plugin y generación de las imágenes
 skills/           Una carpeta por skill, con su SKILL.md
 ```
 
-## Evaluaciones
+<img src="assets/divisor.webp" alt="" width="100%">
+
+## `Evaluaciones`
+
+*Llamadas reales al modelo, no simulaciones.*
 
 Requieren Python 3.9 o superior y Claude Code con sesión iniciada. Hacen llamadas reales al modelo, que consumen uso de tu cuenta.
 
@@ -165,10 +204,14 @@ Para comparar con un pedido simple, ejecuta también `python3 evals/trampas.py -
 
 `roles` y `critica` tienen evaluación de activación, pero todavía no de formato de salida.
 
-## Contribuir
+## `Contribuir`
+
+*Un issue primero, después el cambio.*
 
 Lee [CONTRIBUTING.md](CONTRIBUTING.md) para proponer un cambio y el [estándar de skills](docs/estandar-skills.md) para crear o modificar una skill.
 
-## Licencia
+## `Licencia`
+
+*Libre para usar y modificar.*
 
 [MIT](LICENSE)

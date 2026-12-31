@@ -4,6 +4,19 @@ Todos los cambios relevantes de Hypatia se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [SemVer](https://semver.org/lang/es/).
 
+## [2.1.1] - 2026-12-31
+
+### Agregado
+- Banner animado para el README, con versión fija para quien prefiere menos movimiento, e imágenes por skill, divisor, logo y vista previa social en `assets/`.
+- Icono del plugin en `.claude-plugin/icon.png`, incluido en el `.zip`.
+- `scripts/generar-imagenes.py`, que regenera esas imágenes con el texto de las skills.
+
+### Cambiado
+- El README explica las tres etiquetas obligatorias y las reglas de `resumir` sobre hechos sin dato y fechas con hora y duración.
+- La documentación usa solo el nombre actual del plugin.
+
+Las reglas y los formatos de las skills no cambiaron.
+
 ## [2.1.0] - 2026-12-30
 
 ### Agregado
@@ -23,7 +36,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 ## [2.0.0] - 2026-12-30
 
 ### Cambiado
-- **Cambio incompatible:** el plugin se llama `hypatia`; antes se llamaba `cowork`. En Claude Code, `/cowork:resumir` pasa a ser `/hypatia:resumir`, y lo mismo ocurre con `roles` y `critica`.
+- **Cambio incompatible:** el plugin cambió de nombre y ahora se llama `hypatia`. En Claude Code, los comandos llevan el prefijo `/hypatia:`, como `/hypatia:resumir`; los de la versión 1.x dejan de funcionar.
 - El README se reescribió y el detalle de instalación pasó a `docs/instalacion.md`.
 - El estándar de skills pasó de `STANDARDS.md` a `docs/estandar-skills.md`, y ahora exige registrar cada versión en este archivo.
 
@@ -32,10 +45,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - `scripts/empaquetar.sh`, que genera el `.zip` instalable.
 
 ### Migración
-Quitar el plugin anterior antes de instalar `hypatia`. Si quedan los dos, las skills aparecen duplicadas.
+Quitar el plugin de la versión 1.x antes de instalar `hypatia`. Si quedan los dos, las skills aparecen duplicadas.
 
-- **En Claude Code:** ejecutar `/plugin uninstall cowork@claude-cowork-skills` y luego `/plugin marketplace remove claude-cowork-skills`.
-- **En la aplicación de Claude:** quitar `cowork` en **Customize > Plugins**.
+- **En Claude Code:** abrir `/plugin`, desinstalar el plugin 1.x y quitar su marketplace.
+- **En la aplicación de Claude:** quitar el plugin 1.x en **Customize > Plugins**.
 
 Después, seguir la [guía de instalación](docs/instalacion.md).
 

@@ -9,5 +9,5 @@ version=$(git show "$ref:.claude-plugin/plugin.json" | python3 -c 'import json, 
 zip="dist/hypatia-$version.zip"
 
 mkdir -p dist
-git archive --format=zip -o "$zip" "$ref" .claude-plugin/plugin.json skills README.md CHANGELOG.md LICENSE
+git archive --format=zip -o "$zip" "$ref" .claude-plugin/plugin.json .claude-plugin/icon.png skills README.md CHANGELOG.md LICENSE
 echo "$zip"
