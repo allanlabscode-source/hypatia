@@ -88,19 +88,7 @@ def lienzo(w, h, alto, cx, cy, tx, cuerpos, semilla=5):
         return Image.fromarray(np.uint8(np.clip(F, 0, 255)))
     return cuadro
 
-def silueta_de_texto(w, h, dibujo, crudo, cuerpo, tono, salto=0):
-    """Una forma rellena con texto encendido sobre texto apagado."""
-    ma = Image.new("L", (w, h)); dibujo(ImageDraw.Draw(ma), w, h)
-    m = np.asarray(ma, float)[..., None]/255
-    fino, *_ = malla(w, h, cuerpo, crudo, "Medium", salto); grueso, *_ = malla(w, h, cuerpo, crudo, "ExtraBold", salto, "·")
-    halo = np.asarray(ma.filter(ImageFilter.GaussianBlur(h/14)), float)[..., None]/255
-    X = np.mgrid[0:h, 0:w][1]/w
-    c = degradado(tono(X))
-    F = np.array(FONDO) + 26*fino[..., None]*(1-m) + c*halo*.16*(1-m) + m*(c*.5*(1-grueso[..., None]) + (c*.6+102)*grueso[..., None])
-    return Image.fromarray(np.uint8(np.clip(F, 0, 255)))
-
 if __name__ == "__main__":
-    webp = dict(quality=78, method=6)
     cuadro = lienzo(1600, 640, 720, 1200, 322, 110, (128, 34))
     cuadros = [cuadro(i/CUADROS) for i in range(CUADROS)]
     assert not np.abs(np.asarray(cuadro(1), int) - np.asarray(cuadros[0], int)).any(), "el bucle no cierra"
@@ -111,13 +99,6 @@ if __name__ == "__main__":
     logo = Image.open("assets/logo.webp").convert("RGBA").resize((1024, 1024), Image.LANCZOS)
     Image.alpha_composite(Image.new("RGBA", logo.size, FONDO+(255,)), logo).convert("RGB").save(".claude-plugin/icon.png", optimize=True)
 
-    skills = ["roles", "resumir", "critica", "acta", "requisitos", "comparar", "decidir", "verificar"]
-    assert sorted(skills) == sorted(os.listdir("skills")), "falta una skill en la lista"
-    for i, s in enumerate(skills):
-        f = letra("ExtraBold", 112)
-        silueta_de_texto(720, 200, lambda d, w, h: d.text((w/2, h/2), s, font=f, fill=255, anchor="mm"),
-                         texto(f"skills/{s}/SKILL.md"), 13, lambda X: (i + X)/len(skills)).save(f"assets/skill-{s}.webp", **webp)
-
     # divisor: una rama de laurel cuyas hojas son paréntesis
     w, h = 1600, 48; im = Image.new("L", (w, h)); f = letra("Medium", 24)
     hoja = Image.new("L", (40, 40)); d = ImageDraw.Draw(hoja)
@@ -127,4 +108,4 @@ if __name__ == "__main__":
         q = hoja.rotate(-55 if k % 2 else -125, Image.BICUBIC); im.paste(255, (x-20, h//2-20 + (-9 if k % 2 else 9)), q)
     X = np.mgrid[0:h, 0:w][1]/w
     a = np.asarray(im, float)*np.sin(np.pi*X)*.8
-    Image.fromarray(np.uint8(np.dstack([degradado(X)*.85, a]))).save("assets/divisor.webp", **webp)
+    Image.fromarray(np.uint8(np.dstack([degradado(X)*.85, a]))).save("assets/divisor.webp", quality=78, method=6)

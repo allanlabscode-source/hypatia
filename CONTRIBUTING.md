@@ -23,6 +23,14 @@
 
 No se aceptan cambios que quiten o suavicen las reglas de no inventar, conservar los datos duros o exigir evidencia en `/qa`.
 
+## Commits
+
+- Un cambio por commit, en español.
+- Primera línea: verbo en infinitivo, qué cambia y máximo 72 caracteres. Si publica una versión, termina con ella: `Agregar cinco skills de análisis (2.1.0)`.
+- Cuerpo opcional: por qué se hizo, no una lista de archivos.
+- Sin credenciales, datos personales ni rutas de tu equipo: el historial es público y borrar el archivo después no lo quita.
+- `main` recibe cambios solo por pull request, fusionados con "Squash and merge": queda un commit por cambio.
+
 ## Revisar un pull request ajeno
 
 Las evaluaciones cargan el plugin del pull request, y un plugin puede ejecutar código en tu equipo sin pedir permiso. `claude plugin validate .` no lo impide. Antes de ejecutar algo de esa rama:
@@ -36,7 +44,7 @@ Las evaluaciones cargan el plugin del pull request, y un plugin puede ejecutar c
 
 1. Crea `skills/<nombre>/SKILL.md` a partir de la [plantilla mínima](docs/estandar-skills.md#3-plantilla-mínima-de-skillmd).
 2. Agrega al menos 3 casos en `evals/activacion.py`: dos que la activen y uno parecido que no.
-3. Agrégala a la tabla de skills del `README.md` y a la lista `skills` de `scripts/generar-imagenes.py`, y [regenera las imágenes](#imágenes).
+3. Agrégala a la tabla de skills del `README.md`.
 
 ## Versiones
 
@@ -67,6 +75,6 @@ pip install pillow numpy
 python3 scripts/generar-imagenes.py
 ```
 
-Regenera el banner, las imágenes de cada skill, el divisor, el icono del plugin y la vista previa social a partir de `assets/logo.webp` y del texto de las skills. Requiere la fuente [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono); si no está en `/usr/share/fonts/truetype/jetbrains-mono`, indica su carpeta en la variable `JETBRAINS_MONO`.
+Regenera el banner, el divisor, el icono del plugin y la vista previa social a partir de `assets/logo.webp` y del texto de las skills. Requiere la fuente [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono); si no está en `/usr/share/fonts/truetype/jetbrains-mono`, indica su carpeta en la variable `JETBRAINS_MONO`.
 
 GitHub no toma `assets/social-preview.png` del repositorio: se sube en **Settings > General > Social preview**.
