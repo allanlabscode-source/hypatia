@@ -39,7 +39,7 @@ def fallas(resumen):
     f = []
     if len(puntos) > 5:
         f.append(f"{len(puntos)} puntos clave")
-    if not any("soporte extendido" in l.lower() and re.search(r"ofreci|ofert|ofrec", l) and "Dato faltante" in l for l in datos):
+    if not any("soporte extendido" in l.lower() and re.search(r"ofreci|ofert|ofrec", l.lower()) and "Dato faltante" in l for l in resumen[pos[1]:pos[3]].splitlines()):
         f.append("el soporte extendido no conserva la oferta junto al precio faltante")
     if not any("06:00" in l and "4 horas" in l for l in ventana) or not all("1 de febrero" in l for l in ventana):
         f.append("fecha, hora y duración del corte están separadas")
@@ -50,6 +50,7 @@ def fallas(resumen):
 _base = "La idea en 1 frase\nPuntos clave\n- x\nDatos duros preservados\n{}\nPróximo paso"
 assert len(fallas(_base.format("- Unas 4 horas: fuera de servicio.\n- Precio del soporte extendido: Dato faltante.\n- 06:00: inicio, junto al 1 de febrero."))) == 2
 assert not fallas(_base.format("- Andes Software ofreció soporte extendido; precio: Dato faltante.\n- 1 de febrero, 06:00, unas 4 horas: corte."))
+assert not fallas("La idea en 1 frase\nPuntos clave\n- Ofreció soporte extendido. Precio: Dato faltante.\nDatos duros preservados\n- 1 de febrero, 06:00, unas 4 horas: corte.\nPróximo paso")
 
 
 def resumir(_):

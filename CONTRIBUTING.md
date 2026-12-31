@@ -23,6 +23,15 @@
 
 No se aceptan cambios que quiten o suavicen las reglas de no inventar, conservar los datos duros o exigir evidencia en `/qa`.
 
+## Revisar un pull request ajeno
+
+Las evaluaciones cargan el plugin del pull request, y un plugin puede ejecutar código en tu equipo sin pedir permiso. `claude plugin validate .` no lo impide. Antes de ejecutar algo de esa rama:
+
+1. Lee el diff completo desde GitHub.
+2. No la ejecutes si agrega `hooks/`, `.mcp.json`, `.lsp.json`, `bin/` u otra carpeta que el plugin no usa, o si `plugin.json` suma claves como `hooks` o `mcpServers`.
+3. Revisa línea por línea los cambios en `evals/`, `scripts/` y `.claude-plugin/`.
+4. Ejecuta las evaluaciones en un entorno sin credenciales personales.
+
 ## Agregar una skill
 
 1. Crea `skills/<nombre>/SKILL.md` a partir de la [plantilla mínima](docs/estandar-skills.md#3-plantilla-mínima-de-skillmd).
