@@ -9,7 +9,7 @@ FUENTE = os.environ.get("JETBRAINS_MONO", "/usr/share/fonts/truetype/jetbrains-m
 FONDO, CREMA, GRIS = (10, 10, 9), (237, 230, 214), (150, 143, 131)
 NOMBRE = "Hypatia"
 LEMA = ("Lo que falta, se marca.", "Lo que se afirma, se prueba.")
-CUADROS, MS = 72, 90            # bucle de 6,5 s
+CUADROS, MS = 84, 120           # bucle de 10 s
 
 def letra(peso, cuerpo): return ImageFont.truetype(FUENTE % peso, cuerpo)
 def texto(ruta):
@@ -65,15 +65,20 @@ def lienzo(w, h, alto, cx, cy, tx, cuerpos, semilla=5):
     caja = im.getbbox(); hueco = Image.new("L", (w, h), 0)
     ImageDraw.Draw(hueco).rectangle((caja[0]-30, caja[1]-24, caja[2]+30, caja[3]+24), fill=255)
     M *= 1 - .9*np.asarray(hueco.filter(ImageFilter.GaussianBlur(28)), float)/255
-    # gotas: (columna, fase, vueltas por bucle, largo de la estela, fuerza); vueltas enteras para que el bucle cierre
-    gotas = [(c, rng.random(), rng.choice((1, 1, 2)), rng.uniform(2, 5), rng.uniform(.5, 1)) for c in rng.sample(range(ncol), ncol//4)]
+    # gotas: (columna, fase, largo de la estela, fuerza); cada una da una vuelta por bucle
+    gotas = [(c, rng.random(), rng.uniform(2, 5), rng.uniform(.4, .8)) for c in rng.sample(range(ncol), ncol//5)]
+    # destellos: letras sueltas que se encienden 1,4 s, cada una a su tiempo y en 7 lugares distintos por bucle
+    destellos = [(rng.random(), [(rng.randrange(nfil), rng.randrange(ncol)) for _ in range(7)]) for _ in range(40)]
     fase = np.array([rng.random() for _ in range(w//4+1)])[X//4]
     def cuadro(t):
         luz = np.zeros((nfil, ncol)); k = np.arange(nfil)
-        for c, f, v, largo, fz in gotas:
-            cabeza = ((f + v*t) % 1)*(nfil+14) - 7
+        for c, f, largo, fz in gotas:
+            cabeza = ((f + t) % 1)*(nfil+14) - 7
             atras = cabeza - k
             luz[:, c] = np.maximum(luz[:, c], fz*np.where(atras >= 0, np.exp(-atras/largo), np.exp(atras*2.5)))
+        for f, lugares in destellos:
+            q = (7*t + f) % 7; y, x = lugares[int(q)]
+            luz[y, x] = max(luz[y, x], .6*np.sin(np.pi*(q % 1)))
         G = luz[fil, col][..., None]
         F = np.array(FONDO)*np.ones((h, w, 1)) + M[..., None]*(24*(1-G) + tinte*G*.8)
         # pulso que baja por la silueta, con un desfase leve por columna
