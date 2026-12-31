@@ -1,7 +1,7 @@
 {
   "name": "hypatia",
   "displayName": "Hypatia",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Skills en español para acotar, planificar, decidir, desarrollar, probar, redactar, resumir, comparar, criticar y verificar, con reglas explícitas contra los datos inventados.",
   "author": { "name": "Allan" },
   "homepage": "https://github.com/allanlabscode-source/hypatia#readme",

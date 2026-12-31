@@ -27,7 +27,7 @@ No se aceptan cambios que quiten o suavicen las reglas de no inventar, conservar
 
 1. Crea `skills/<nombre>/SKILL.md` a partir de la [plantilla mínima](docs/estandar-skills.md#3-plantilla-mínima-de-skillmd).
 2. Agrega al menos 3 casos en `evals/activacion.py`: dos que la activen y uno parecido que no.
-3. Agrégala a la tabla de skills del `README.md`.
+3. Agrégala a la tabla de skills del `README.md` y a la lista `skills` de `scripts/generar-imagenes.py`, y [regenera las imágenes](#imágenes).
 
 ## Versiones
 
@@ -50,3 +50,14 @@ scripts/empaquetar.sh
 Genera `dist/hypatia-<versión>.zip` a partir del último commit; los cambios sin commit no se incluyen. Para otra versión, pasa su etiqueta: `scripts/empaquetar.sh v2.0.0`.
 
 Requiere Git, Bash y Python 3. `dist/` no se versiona: el `.zip` se adjunta al release de GitHub.
+
+## Imágenes
+
+```bash
+pip install pillow numpy
+python3 scripts/generar-imagenes.py
+```
+
+Regenera el banner, las imágenes de cada skill, el divisor, el icono del plugin y la vista previa social a partir de `assets/logo.webp` y del texto de las skills. Requiere la fuente [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono); si no está en `/usr/share/fonts/truetype/jetbrains-mono`, indica su carpeta en la variable `JETBRAINS_MONO`.
+
+GitHub no toma `assets/social-preview.png` del repositorio: se sube en **Settings > General > Social preview**.
