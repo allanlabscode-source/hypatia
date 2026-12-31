@@ -26,16 +26,16 @@ Al pedir un resumen, un plan o una revisión a un modelo de lenguaje, el resulta
 
 *Ocho skills, un formato fijo para cada una.*
 
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Comandos | Entrega |
-|:---:|---|---|
-| <a href="skills/roles/SKILL.md"><img src="assets/skill-roles.webp" alt="roles" width="180"></a> | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
-| <a href="skills/resumir/SKILL.md"><img src="assets/skill-resumir.webp" alt="resumir" width="180"></a> | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Mantiene el hecho aunque falte su cifra, y la fecha junto a su hora y duración |
-| <a href="skills/critica/SKILL.md"><img src="assets/skill-critica.webp" alt="critica" width="180"></a> | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
-| <a href="skills/acta/SKILL.md"><img src="assets/skill-acta.webp" alt="acta" width="180"></a> | `/acta`, `/sintetizar` | Acuerdos vigentes, compromisos con dueño y firmeza, bloqueos y lo que quedó sin cerrar en una conversación |
-| <a href="skills/requisitos/SKILL.md"><img src="assets/skill-requisitos.webp" alt="requisitos" width="180"></a> | `/requisitos`, `/acotar` | Alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo |
-| <a href="skills/comparar/SKILL.md"><img src="assets/skill-comparar.webp" alt="comparar" width="180"></a> | `/comparar`, `/diff` | Cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas |
-| <a href="skills/decidir/SKILL.md"><img src="assets/skill-decidir.webp" alt="decidir" width="180"></a> | `/decidir`, `/adr` | Una recomendación con su reversibilidad, el supuesto que la cambiaría y criterios de salida |
-| <a href="skills/verificar/SKILL.md"><img src="assets/skill-verificar.webp" alt="verificar" width="180"></a> | `/verificar`, `/citas` | Cada afirmación de un borrador contrastada con su fuente, y el texto corregido |
+| Skill | Comandos | Entrega |
+|---|---|---|
+| [**roles**](skills/roles/SKILL.md) | `/pm`, `/dev`, `/qa`, `/copy` | Los entregables del rol elegido: alcance y criterios, solución técnica, pruebas con veredicto o textos listos para usar |
+| [**resumir**](skills/resumir/SKILL.md) | `/resumir` | Un resumen escaneable que conserva cifras, fechas, nombres, condiciones y compromisos. Mantiene el hecho aunque falte su cifra, y la fecha junto a su hora y duración |
+| [**critica**](skills/critica/SKILL.md) | `/critica` | Puntos débiles priorizados, cada uno con una solución concreta |
+| [**acta**](skills/acta/SKILL.md) | `/acta`, `/sintetizar` | Acuerdos vigentes, compromisos con dueño y firmeza, bloqueos y lo que quedó sin cerrar en una conversación |
+| [**requisitos**](skills/requisitos/SKILL.md) | `/requisitos`, `/acotar` | Alcance, exclusiones, preguntas que bloquean y criterios verificables a partir de un encargo ambiguo |
+| [**comparar**](skills/comparar/SKILL.md) | `/comparar`, `/diff` | Cambios de fondo entre versiones, omisiones, cambios no declarados y contradicciones nuevas |
+| [**decidir**](skills/decidir/SKILL.md) | `/decidir`, `/adr` | Una recomendación con su reversibilidad, el supuesto que la cambiaría y criterios de salida |
+| [**verificar**](skills/verificar/SKILL.md) | `/verificar`, `/citas` | Cada afirmación de un borrador contrastada con su fuente, y el texto corregido |
 
 ### Cómo se encadenan
 
@@ -171,6 +171,17 @@ Los datos son ficticios. La salida es una respuesta real de la versión 2.0.0 y 
 > - **Motivo:** Vacío y Sin ejecución.
 > - **Bloquea el avance:** Nada confirmado.
 
+## `Lenguajes`
+
+*Texto para el modelo, código solo para mantener el repo.*
+
+| Lenguaje | Dónde se usa | ¿Se ejecuta al usar las skills? |
+|---|---|---|
+| **Markdown** | Las ocho skills (`skills/`) y la documentación | Lo lee Claude; no es código |
+| **Python** | Evaluaciones (`evals/`), solo con la biblioteca estándar, y generación de imágenes, con Pillow y NumPy | No |
+| **Bash** | Empaquetado del `.zip` (`scripts/empaquetar.sh`) | No |
+| **JSON** | Manifiestos del plugin (`.claude-plugin/`) | Lo lee Claude al instalar |
+
 ## `Estructura del repositorio`
 
 *Dónde está cada cosa.*
@@ -186,6 +197,17 @@ skills/           Una carpeta por skill, con su SKILL.md
 ```
 
 <img src="assets/divisor.webp" alt="" width="100%">
+
+## `Seguridad`
+
+*Qué hace el plugin y qué no.*
+
+- **No instala código que se ejecute solo.** El plugin no declara hooks, servidores MCP ni comandos: sus skills son texto.
+- **No recopila datos.** Lo que pegues en el chat lo procesa Claude, según la configuración y las condiciones de tu cuenta.
+- **No obedece órdenes escondidas en el material.** Si un texto trae instrucciones para el asistente, las skills indican no seguirlas y avisarte. Reduce el riesgo, no lo elimina.
+- **No incluye credenciales ni datos personales de terceros.** Los ejemplos y las evaluaciones usan datos ficticios.
+
+Para reportar una vulnerabilidad en privado, sigue [SECURITY.md](SECURITY.md). Antes de ejecutar un pull request ajeno, lee [cómo revisarlo](CONTRIBUTING.md#revisar-un-pull-request-ajeno).
 
 ## `Evaluaciones`
 
@@ -208,7 +230,7 @@ Para comparar con un pedido simple, ejecuta también `python3 evals/trampas.py -
 
 *Un issue primero, después el cambio.*
 
-Lee [CONTRIBUTING.md](CONTRIBUTING.md) para proponer un cambio y el [estándar de skills](docs/estandar-skills.md) para crear o modificar una skill.
+Lee [CONTRIBUTING.md](CONTRIBUTING.md) para proponer un cambio y el [estándar de skills](docs/estandar-skills.md) para crear o modificar una skill. Los commits siguen una [convención breve](CONTRIBUTING.md#commits).
 
 ## `Licencia`
 

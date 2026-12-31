@@ -14,6 +14,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 ### Corregido
 - `evals/regresion_resumir.py` rechazaba resúmenes correctos si "Ofreció" empezaba con mayúscula o si la oferta quedaba en "Puntos clave".
 
+### Cambiado
+- La tabla de skills del README usa texto en vez de imágenes.
+- El README explica los lenguajes usados y qué hace y qué no hace el plugin en materia de seguridad.
+- `CONTRIBUTING.md` define una convención de commits.
+
+### Eliminado
+- Imágenes por skill de `assets/`.
+
 Los formatos de salida no cambiaron.
 
 ## [2.1.1] - 2026-12-31
